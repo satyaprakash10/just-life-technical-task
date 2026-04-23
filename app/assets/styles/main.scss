@@ -1,3 +1,13 @@
+:root {
+  --layout-max-width: 1200px;
+  --nav-breakpoint: 960px;
+  --z-navbar: 100;
+  --z-nav-backdrop: 140;
+  --z-nav-drawer: 150;
+  --nav-transition-duration: 0.28s;
+  --nav-transition-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 *,
 *::before,
 *::after {

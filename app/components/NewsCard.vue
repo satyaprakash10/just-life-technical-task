@@ -7,32 +7,42 @@ defineProps<{
 </script>
 
 <template>
-  <NuxtLink :to="`/news/${article.article_id}`" class="article-card">
-    <div class="article-card__image-wrap">
+  <NuxtLink
+    :to="`/article/${article.article_id}`"
+    class="news-card"
+    :prefetch="false"
+  >
+    <div class="news-card__image-wrap">
       <img
         v-if="article.image_url"
         :src="article.image_url"
-        :alt="article.title ?? ''"
-        class="article-card__image"
+        :alt="article.title ?? 'Article image'"
+        class="news-card__image"
         loading="lazy"
-      />
-      <div v-else class="article-card__image-placeholder">
-        <span class="article-card__image-placeholder-icon">N</span>
+        decoding="async"
+        width="640"
+        height="360"
+      >
+      <div v-else class="news-card__image-placeholder">
+        <span class="news-card__image-placeholder-icon" aria-hidden="true">N</span>
       </div>
     </div>
 
-    <div class="article-card__body">
-      <div class="article-card__meta">
-        <span class="article-card__source">{{ article.source_name }}</span>
-        <span class="article-card__dot">·</span>
-        <time class="article-card__date">{{ article.pubDate.slice(0, 10) }}</time>
+    <div class="news-card__body">
+      <div class="news-card__meta">
+        <span class="news-card__source">{{ article.source_name }}</span>
+        <span class="news-card__dot" aria-hidden="true">·</span>
+        <time
+          class="news-card__date"
+          :datetime="article.pubDate"
+        >{{ article.pubDate.slice(0, 10) }}</time>
       </div>
-      <h2 class="article-card__title">{{ article.title }}</h2>
-      <div class="article-card__categories">
+      <h2 class="news-card__title">{{ article.title }}</h2>
+      <div class="news-card__categories">
         <span
-          v-for="cat in article.category.slice(0, 2)"
-          :key="cat"
-          class="article-card__category"
+          v-for="(cat, idx) in (article.category ?? []).slice(0, 2)"
+          :key="`${cat}-${idx}`"
+          class="news-card__category"
         >
           {{ cat }}
         </span>
@@ -42,7 +52,7 @@ defineProps<{
 </template>
 
 <style lang="scss" scoped>
-.article-card {
+.news-card {
   display: flex;
   flex-direction: column;
   background-color: #ffffff;
@@ -60,7 +70,7 @@ defineProps<{
   }
 }
 
-.article-card__image-wrap {
+.news-card__image-wrap {
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
@@ -68,18 +78,18 @@ defineProps<{
   flex-shrink: 0;
 }
 
-.article-card__image {
+.news-card__image {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.3s ease;
 
-  .article-card:hover & {
+  .news-card:hover & {
     transform: scale(1.03);
   }
 }
 
-.article-card__image-placeholder {
+.news-card__image-placeholder {
   width: 100%;
   height: 100%;
   display: flex;
@@ -88,13 +98,13 @@ defineProps<{
   background: linear-gradient(135deg, #1a1a2e 0%, #2d2d4e 100%);
 }
 
-.article-card__image-placeholder-icon {
+.news-card__image-placeholder-icon {
   font-size: 2rem;
   font-weight: 700;
   color: rgba(255, 255, 255, 0.15);
 }
 
-.article-card__body {
+.news-card__body {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -102,14 +112,14 @@ defineProps<{
   flex: 1;
 }
 
-.article-card__meta {
+.news-card__meta {
   display: flex;
   align-items: center;
   gap: 4px;
   flex-wrap: wrap;
 }
 
-.article-card__source {
+.news-card__source {
   font-size: 0.75rem;
   font-weight: 600;
   color: #e94560;
@@ -117,17 +127,17 @@ defineProps<{
   letter-spacing: 0.04em;
 }
 
-.article-card__dot {
+.news-card__dot {
   color: #9ca3af;
   font-size: 0.75rem;
 }
 
-.article-card__date {
+.news-card__date {
   font-size: 0.75rem;
   color: #9ca3af;
 }
 
-.article-card__title {
+.news-card__title {
   font-size: 1rem;
   font-weight: 600;
   color: #1a1a2e;
@@ -138,14 +148,14 @@ defineProps<{
   overflow: hidden;
 }
 
-.article-card__categories {
+.news-card__categories {
   display: flex;
   gap: 4px;
   flex-wrap: wrap;
   margin-top: auto;
 }
 
-.article-card__category {
+.news-card__category {
   font-size: 0.75rem;
   color: #6b7280;
   background-color: #f4f5f7;

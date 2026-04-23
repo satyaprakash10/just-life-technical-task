@@ -1,7 +1,7 @@
 <template>
   <div class="app-layout">
     <AppNavbar />
-    <main class="main-content">
+    <main id="main-content" class="main-content" tabindex="-1">
       <slot />
     </main>
   </div>
@@ -16,13 +16,17 @@
 
 .main-content {
   flex: 1;
-  max-width: 1200px;
+  max-width: var(--layout-max-width);
   margin: 0 auto;
   width: 100%;
   padding: 40px 16px;
 
-  @media (max-width: 768px) {
+  @media (max-width: 959px) {
     padding: 24px 16px;
+  }
+
+  &:focus {
+    outline: none;
   }
 }
 </style>

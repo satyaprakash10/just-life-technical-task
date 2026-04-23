@@ -13,6 +13,7 @@ defineEmits<{
 <template>
   <div class="pagination">
     <button
+      type="button"
       class="pagination__btn"
       :class="{ 'pagination__btn--disabled': !canGoPrev }"
       :disabled="!canGoPrev"
@@ -23,6 +24,7 @@ defineEmits<{
     </button>
 
     <button
+      type="button"
       class="pagination__btn"
       :class="{ 'pagination__btn--disabled': !canGoNext }"
       :disabled="!canGoNext"

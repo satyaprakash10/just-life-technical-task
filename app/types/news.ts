@@ -21,7 +21,8 @@ export interface Article {
 
 export interface NewsApiResponse {
   status: string
-  totalResults: number
-  results: Article[]
-  nextPage: string | null
+  totalResults?: number
+  results?: Article[]
+  nextPage?: string | null
+  message?: string
 }
